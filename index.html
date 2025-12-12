@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Wiz - Interactive Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h1>Weather<span>Wiz</span></h1>
+                </div>
+                <p class="tagline">Track weather conditions across cities worldwide</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Left Panel: Weather Input Screen -->
+                <section class="input-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-plus-circle"></i> Add New City</h2>
+                        <p>Enter weather details for any city</p>
+                    </div>
+                    
+                    <div class="weather-form">
+                        <div class="form-group">
+                            <label for="cityName">
+                                <i class="fas fa-city"></i> City Name
+                            </label>
+                            <input type="text" id="cityName" placeholder="e.g., New York, Tokyo, London" maxlength="50">
+                            <div class="error-message" id="cityError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="temperature">
+                                <i class="fas fa-thermometer-half"></i> Temperature
+                            </label>
+                            <input type="number" id="temperature" placeholder="Enter temperature" step="0.1">
+                            <div class="error-message" id="tempError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="condition">
+                                <i class="fas fa-cloud"></i> Weather Condition
+                            </label>
+                            <select id="condition">
+                                <option value="">Select a condition</option>
+                                <option value="Sunny">Sunny</option>
+                                <option value="Partly Cloudy">Partly Cloudy</option>
+                                <option value="Cloudy">Cloudy</option>
+                                <option value="Rainy">Rainy</option>
+                                <option value="Snowy">Snowy</option>
+                                <option value="Windy">Windy</option>
+                                <option value="Foggy">Foggy</option>
+                                <option value="Stormy">Stormy</option>
+                                <option value="Clear">Clear</option>
+                            </select>
+                            <div class="error-message" id="conditionError"></div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button id="addCityBtn" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add City
+                            </button>
+                            <button id="clearFormBtn" class="btn btn-secondary">
+                                <i class="fas fa-redo"></i> Clear Form
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="unit-toggle-section">
+                        <h3><i class="fas fa-exchange-alt"></i> Temperature Unit</h3>
+                        <div class="toggle-container">
+                            <span class="unit-label">°C</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="unitToggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="unit-label">°F</span>
+                            <div class="current-unit">
+                                Current: <span id="currentUnit">°C</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Alert Container -->
+                    <div id="alertContainer" class="alert-container"></div>
+                </section>
+
+                <!-- Right Panel: Weather Overview Screen -->
+                <section class="overview-panel">
+                    <div class="panel-header">
+                        <div class="header-row">
+                            <h2><i class="fas fa-globe-americas"></i> Cities Overview</h2>
+                            <div class="city-count">
+                                <span id="cityCount">0</span> cities added
+                            </div>
+                        </div>
+                        <p>All your tracked cities at a glance</p>
+                    </div>
+                    
+                    <!-- Stats Bar -->
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <i class="fas fa-city"></i>
+                            <span>Total Cities: <strong id="totalCities">0</strong></span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-thermometer-half"></i>
+                            <span>Avg Temp: <strong id="avgTemp">0°C</strong></span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-cloud"></i>
+                            <span>Most Common: <strong id="commonCondition">-</strong></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Weather List -->
+                    <div class="weather-list-container">
+                        <div class="list-header">
+                            <h3><i class="fas fa-list-ul"></i> Weather Data</h3>
+                            <button id="clearAllBtn" class="btn btn-danger">
+                                <i class="fas fa-trash-alt"></i> Clear All
+                            </button>
+                        </div>
+                        
+                        <div id="weatherList" class="weather-list">
+                            <!-- Cities will be dynamically added here -->
+                            <div class="empty-state">
+                                <i class="fas fa-cloud-sun"></i>
+                                <h3>No cities added yet</h3>
+                                <p>Add your first city using the form on the left!</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Instructions -->
+                    <div class="instructions">
+                        <h4><i class="fas fa-info-circle"></i> How to use:</h4>
+                        <ul>
+                            <li>Fill in all fields and click "Add City"</li>
+                            <li>Toggle between °C and °F using the switch</li>
+                            <li>Your data is automatically saved</li>
+                            <li>Click "Clear All" to remove all cities</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-cloud-sun"></i> Weather Dashboard</h3>
+                    <p>A responsive web application for tracking weather conditions across multiple cities with real-time unit conversion.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-code"></i> Technologies</h3>
+                    <p>HTML5, CSS3, Vanilla JavaScript, LocalStorage API, Responsive Design</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-shield-alt"></i> Features</h3>
+                    <p>Data Persistence • Temperature Conversion • Input Validation • Mobile Responsive</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy;2025 Interactive Weather Dashboard. 
+                <p class="debug-info">Debug Mode: <span id="debugStatus">OFF</span> | Cities in Storage: <span id="storageCount">0</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Confirm Action</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">Are you sure you want to clear all cities? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmCancel" class="btn btn-secondary">Cancel</button>
+                <button id="confirmOk" class="btn btn-danger">Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
